@@ -16,7 +16,7 @@
 ## Alur Pipeline DevSecOps Bab 8
 
 <p align="center">
-  <img src="../assets/bab-08/pipeline-devsecops-bab-08.jpg" alt="Pipeline DevSecOps Bab 08" width="100%">
+  <img src="../assets/bab-08/bab8-pipeline-devsecops.png" alt="Pipeline DevSecOps Bab 08" width="100%">
 </p>
 
 *Diagram Alur Pipeline DevSecOps Bab 8 — Build, Hardening, Trivy Security Gate, dan Private Registry.*
