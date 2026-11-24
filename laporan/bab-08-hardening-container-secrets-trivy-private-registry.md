@@ -13,6 +13,22 @@
 
 ---
 
+## Alur Pipeline DevSecOps Bab 8
+
+<p align="center">
+  <img src="../assets/bab-08/pipeline-devsecops-bab-08.jpg" alt="Pipeline DevSecOps Bab 08" width="100%">
+</p>
+
+*Diagram Alur Pipeline DevSecOps Bab 8 — Build, Hardening, Trivy Security Gate, dan Private Registry.*
+
+### Penjelasan Alur Pipeline DevSecOps Bab 8
+
+Pipeline DevSecOps pada Bab 8 menggambarkan tahapan pengamanan aplikasi mulai dari persiapan hingga distribusi image ke registry. Proses diawali dengan menyiapkan workspace dan direktori yang dibutuhkan (A), kemudian menyiapkan source code aplikasi Flask beserta file konfigurasi dan Dockerfile (S). Selanjutnya dilakukan validasi statis terhadap script Bash dan konfigurasi Docker Compose serta pengaturan izin eksekusi (B). Setelah itu, dibuat secret aplikasi, sertifikat TLS, dan akun registry dengan pengaturan hak akses direktori dan file yang sesuai (C). Tahap berikutnya adalah memeriksa perilaku validasi TLS pada registry localhost, karena aktivitas push dan pull melalui localhost tidak dapat dijadikan bukti bahwa Docker Engine benar-benar memvalidasi sertifikat (D).
+
+Setelah tahap persiapan selesai, aplikasi dibangun menggunakan Docker Compose dan dijalankan dengan konfigurasi keamanan yang telah ditentukan, seperti penggunaan user non-root dan pembacaan secret oleh aplikasi (E). Aplikasi kemudian menjalani pengujian hardening untuk memastikan pembatasan filesystem, capability, privilege escalation, seccomp, secret, Docker socket, serta penggunaan resource berjalan sesuai konfigurasi. Pada tahap ini juga dilakukan pengujian validasi TLS dan autentikasi registry (F). Berikutnya, image dan konfigurasi terkait diperiksa menggunakan Trivy untuk mendeteksi kerentanan dan secret, sekaligus menghasilkan laporan pemindaian, SBOM, dan checksum sebagai bagian dari proses security gate (G). Apabila hasil pemeriksaan berstatus **PASS**, image dapat didistribusikan melalui proses login, push, dan pull dari registry. Identitas image hasil pull kemudian dibandingkan dengan image yang sebelumnya dipindai untuk memastikan keduanya sama, serta dilakukan pemeriksaan katalog, tag, dan digest (H). Apabila hasilnya **BLOCKED**, perbaikan harus dilakukan pada source code, dependency, base image, atau konfigurasi, kemudian proses build dan pemindaian diulangi. Terakhir, dilakukan audit untuk memastikan nilai secret aktif tidak tertanam di dalam image melalui pemeriksaan Docker history dan filesystem image (I). Seluruh tahapan tersebut dilakukan secara berurutan menggunakan Bash dan Docker Compose sebagai proses praktikum manual, bukan melalui workflow CI/CD otomatis.
+
+---
+
 ## 8.1 Tahap Praktikum
 
 ### 8.1.1 Persiapan Direktori dan Konfigurasi Dasar
