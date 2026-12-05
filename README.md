@@ -20,6 +20,8 @@
   <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus">
   <img src="https://img.shields.io/badge/Trivy-1B365D?style=for-the-badge&logo=trivy&logoColor=white" alt="Trivy">
   <img src="https://img.shields.io/badge/Keycloak-ECEFF1?style=for-the-badge&logo=keycloak&logoColor=000000" alt="Keycloak">
+  <img src="https://img.shields.io/badge/Gitea-609926?style=for-the-badge&logo=gitea&logoColor=white" alt="Gitea">
+  <img src="https://img.shields.io/badge/Drone_CI-212121?style=for-the-badge&logo=drone&logoColor=white" alt="Drone CI">
 </p>
 
 ---
@@ -38,6 +40,7 @@
 | 7 | Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana | [📄 Buka Laporan](laporan/bab-07-monitoring-prometheus-cadvisor-node-exporter-grafana.md) |
 | 8 | Hardening Container, Secrets, Trivy, dan Private Registry | [📄 Buka Laporan](laporan/bab-08-hardening-container-secrets-trivy-private-registry.md) |
 | 9 | IAM, OIDC, PKCE, dan RBAC dengan Keycloak | [📄 Buka Laporan](laporan/bab-09-iam-oidc-pkce-rbac-keycloak.md) |
+| 10 | CI/CD Aman dengan Gitea, Drone, Trivy, dan Registry Privat | [📄 Buka Laporan](laporan/bab-10-cicd-aman-gitea-drone-trivy-registry-privat.md) |
 
 ---
 
@@ -56,6 +59,8 @@
 | **Trivy** | Pemindai kerentanan (*vulnerability*), miskonfigurasi, *secrets*, dan pembuat SBOM (*Software Bill of Materials*) |
 | **Docker Private Registry** | Registry image container privat lokal terisolasi dengan TLS dan autentikasi htpasswd |
 | **Keycloak** | Solusi Identity and Access Management (IAM) open-source untuk autentikasi OpenID Connect (OIDC), OAuth 2.0 PKCE, dan otorisasi RBAC |
+| **Gitea** | Layanan hosting repositori Git self-hosted ringan dengan dukungan OAuth2 dan webhook CI/CD |
+| **Drone CI** | Platform Continuous Integration & Delivery (CI/CD) berbasis container dengan runner terisolasi dan manajemen secret |
 | **Git & GitHub** | Sistem kontrol versi dan platform kolaborasi kode |
 
 ---
